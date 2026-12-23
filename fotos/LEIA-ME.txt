@@ -1,0 +1,2 @@
+galeria-01.jpg ... galeria-46.jpg  = fotos da galeria, em ordem de data (fotos/mini/ = miniaturas).
+Para usar uma foto numa história, copie o caminho dela para o campo "foto" do bloco em HISTORIAS no index.html.

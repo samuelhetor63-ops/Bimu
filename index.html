@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para você 💗</title>
+<meta name="theme-color" content="#fff6f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║  COMO PERSONALIZAR ESTE SITE  (procure por  [EDITAR]  no arquivo)        ║
+╠══════════════════════════════════════════════════════════════════════════╣
+║  1. NOMES E DATAS ........ no <script>, bloco "CONFIG"                   ║
+║  3. NOSSAS HISTÓRIAS ..... no <script>, bloco "HISTORIAS" (pasta fotos/) ║
+║  4. MOTIVOS .............. no <script>, bloco "MOTIVOS"                  ║
+║  5. GALERIA .............. no <script>, bloco "GALERIA"   (pasta fotos/) ║
+║  6. CARTINHA ............. no HTML, seção  id="p-cartinha"               ║
+║  7. QUIZ ................. no <script>, bloco "QUIZ" e "RESULTADOS"      ║
+║  8. CARTA DE ANIVERSÁRIO . no HTML, <template id="tplCartaAniversario">  ║
+║                                                                          ║
+║  Fotos: coloque na pasta  fotos/                                         ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
+<style>
+/* ==========================================================================
+   ESTILO  (cores e fontes ficam no :root — mude aqui para trocar o clima)
+   ========================================================================== */
+:root{
+  --bg:#fff6f1; --bg2:#fde7e3; --rosa:#e5708b; --rosa-esc:#b8405f; --vinho:#6a1e3b;
+  --ouro:#c79a58; --texto:#4b2c36; --suave:#8b6b75; --card:rgba(255,255,255,.84);
+  --ok:#2f8f6b; --ok-bg:#e3f6ee; --erro:#c2415a; --erro-bg:#fdeaee;
+  --sombra:0 10px 30px rgba(106,30,59,.12);
+  --raio:22px;
+  --topo:env(safe-area-inset-top, 0px);
+  --h-abas:58px;
+  --font-titulo:'Playfair Display',Georgia,serif;
+  --font-script:'Dancing Script','Brush Script MT',cursive;
+  --font-corpo:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-corpo);color:var(--texto);background:var(--bg);min-height:100vh;line-height:1.65;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%,#ffe3e6 0,transparent 60%),
+    radial-gradient(900px 500px at 100% 10%,#fff0d9 0,transparent 55%),
+    radial-gradient(900px 600px at 50% 110%,#ffdfe8 0,transparent 60%);
+  background-attachment:fixed;
+}
+body.sem-scroll{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+.ic{width:1.25em;height:1.25em;fill:currentColor;flex:none}
+.script{font-family:var(--font-script);color:var(--rosa-esc)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+
+/* ---------- Corações flutuando ao fundo ---------- */
+.coracoes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.coracoes span{position:absolute;bottom:-40px;color:var(--rosa);opacity:0;animation:subir linear infinite}
+.coracoes svg{width:100%;height:100%;fill:currentColor}
+@keyframes subir{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.22}90%{opacity:.14}100%{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.confete{position:fixed;top:-30px;z-index:190;pointer-events:none;color:var(--rosa);animation:cair linear forwards}
+.confete svg{width:100%;height:100%;fill:currentColor}
+@keyframes cair{to{transform:translateY(110vh) rotate(260deg);opacity:.9}}
+
+/* ---------- Capa de boas-vindas ---------- */
+.capa{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;text-align:center;
+  background:radial-gradient(900px 600px at 50% 20%,#ffe7ea,#ffd6dc 60%,#f6b8c4);transition:opacity .9s,visibility .9s}
+.capa.saindo{opacity:0;visibility:hidden}
+.capa__in{max-width:440px}
+.capa .script{font-size:2rem}
+.capa h1{font-family:var(--font-titulo);font-size:clamp(2.6rem,12vw,4.2rem);color:var(--vinho);line-height:1.1;margin:4px 0 14px}
+.capa__txt{color:var(--vinho);opacity:.85;margin-bottom:26px}
+.capa small{display:block;margin-top:16px;color:var(--vinho);opacity:.7}
+.capa__coracao{width:84px;height:84px;margin:0 auto 14px;color:var(--rosa-esc);animation:pulsar 1.6s ease-in-out infinite}
+.capa__coracao svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 8px 14px rgba(184,64,95,.35))}
+@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:999px;
+  background:linear-gradient(135deg,var(--rosa),var(--rosa-esc));color:#fff;font-weight:800;letter-spacing:.2px;
+  box-shadow:0 10px 22px rgba(184,64,95,.32);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(184,64,95,.38)}
+.btn:active{transform:translateY(0)}
+.btn--suave{background:#fff;color:var(--rosa-esc);box-shadow:inset 0 0 0 2px rgba(184,64,95,.25)}
+.btn--grande{padding:16px 34px;font-size:1.05rem}
+
+/* ---------- Navegação por abas ---------- */
+.abas{position:fixed;z-index:55;display:flex}
+.aba{display:flex;align-items:center;justify-content:center;color:var(--suave);font-weight:800;position:relative;transition:color .2s,background .2s}
+.aba[aria-selected="true"]{color:var(--rosa-esc)}
+@media(min-width:700px){
+  .abas{top:var(--topo);left:0;right:0;height:var(--h-abas);justify-content:center;gap:6px;padding:9px 14px;
+    background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,64,95,.1)}
+  .aba{flex-direction:row;gap:8px;padding:0 16px;border-radius:999px;font-size:.92rem}
+  .aba:hover{background:rgba(229,112,139,.12)}
+  .aba[aria-selected="true"]{background:#fff;box-shadow:0 4px 12px rgba(184,64,95,.15)}
+}
+@media(max-width:699px){
+  .abas{left:0;right:0;bottom:0;height:calc(var(--h-abas) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);
+    background:rgba(255,250,247,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(184,64,95,.14)}
+  .aba{flex:1;flex-direction:column;gap:2px;font-size:.62rem;min-width:0}
+  .aba .ic{width:22px;height:22px}
+  .aba[aria-selected="true"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--rosa-esc)}
+}
+
+/* ---------- Conteúdo / painéis ---------- */
+.conteudo{position:relative;z-index:1;max-width:960px;margin:0 auto;
+  padding:calc(var(--topo) + 20px) 18px calc(var(--h-abas) + 34px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.conteudo{padding:calc(var(--topo) + var(--h-abas) + 30px) 24px 70px}}
+.painel{display:none}
+.painel.ativo{display:block;animation:entrada .55s ease both}
+@keyframes entrada{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cab{text-align:center;margin:6px 0 26px}
+.cab .script{font-size:1.5rem}
+.cab h2{font-family:var(--font-titulo);font-size:clamp(1.8rem,6.5vw,2.7rem);color:var(--vinho);line-height:1.15}
+.cab p{color:var(--suave);max-width:560px;margin:10px auto 0}
+.cab::after{content:"";display:block;width:90px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.card{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);border:1px solid rgba(255,255,255,.8);padding:24px}
+.rodape{text-align:center;margin-top:44px;color:var(--suave);font-size:.85rem}
+
+/* ---------- Fotos (com espaço reservado elegante) ---------- */
+.foto{position:relative;overflow:hidden;background:linear-gradient(135deg,#fde0e4,#fbeadb)}
+.foto img{width:100%;height:auto}
+.foto--fixa{aspect-ratio:4/3}
+.foto--fixa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto.vazio{aspect-ratio:var(--ar,4/3)}
+.foto__ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px;color:var(--rosa-esc)}
+.foto.vazio .foto__ph{display:flex}
+.foto__ph .ic{width:30px;height:30px;opacity:.7}
+.foto__ph span{font-weight:800;font-size:.85rem}
+.foto__ph small{font-size:.68rem;opacity:.7;word-break:break-all}
+.foto__ph.grande{position:static;min-height:300px;width:min(86vw,520px);background:linear-gradient(135deg,#fde0e4,#fbeadb);border-radius:18px}
+.foto-btn{display:block;width:100%;text-align:left;position:relative}
+
+/* ---------- Início ---------- */
+.hero{text-align:center;padding:26px 14px 30px}
+.hero .script{font-size:clamp(1.6rem,5.5vw,2.4rem)}
+.hero h1{font-family:var(--font-titulo);font-size:clamp(2.4rem,10vw,4.4rem);color:var(--vinho);line-height:1.08;margin:2px 0 14px}
+.hero__texto{max-width:600px;margin:0 auto 24px;font-size:1.05rem}
+.data-especial{display:inline-block;padding:8px 18px;border-radius:999px;background:#fff;color:var(--rosa-esc);font-weight:800;box-shadow:var(--sombra);margin-bottom:6px}
+.data-especial small{display:block;font-weight:600;color:var(--suave);font-size:.74rem}
+.tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px auto 0;max-width:640px}
+@media(min-width:700px){.tempo{grid-template-columns:repeat(6,1fr)}}
+.tempo__item{background:#fff;border-radius:16px;padding:12px 4px;box-shadow:0 6px 16px rgba(106,30,59,.08)}
+.tempo__item b{display:block;font-family:var(--font-titulo);font-size:1.7rem;color:var(--rosa-esc);line-height:1.1}
+.tempo__item span{font-size:.7rem;color:var(--suave);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.sub-secao{text-align:center;margin:34px 0 14px;font-family:var(--font-titulo);font-size:1.3rem;color:var(--vinho)}
+.atalhos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.atalhos{grid-template-columns:repeat(3,1fr);gap:16px}}
+.atalho{background:var(--card);border-radius:20px;padding:18px 14px;text-align:center;box-shadow:var(--sombra);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.atalho:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(106,30,59,.18)}
+.atalho .ic{width:30px;height:30px;color:var(--rosa-esc)}
+.atalho b{font-family:var(--font-titulo);color:var(--vinho);font-size:1.02rem;line-height:1.2}
+.atalho span{font-size:.8rem;color:var(--suave);line-height:1.35}
+
+/* ---------- Nossas Histórias ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.chip{padding:8px 16px;border-radius:999px;background:#fff;font-weight:800;font-size:.85rem;color:var(--suave);box-shadow:inset 0 0 0 2px rgba(184,64,95,.14);transition:.2s}
+.chip[aria-pressed="true"]{background:var(--rosa-esc);color:#fff;box-shadow:none}
+.mem-lista{display:grid;gap:18px}
+@media(min-width:700px){.mem-lista{grid-template-columns:repeat(2,1fr);gap:22px}}
+.mem{background:var(--card);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;animation:entrada .5s ease both}
+.mem__corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mem__meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem}
+.selo{background:var(--bg2);color:var(--rosa-esc);font-weight:800;padding:3px 10px;border-radius:999px}
+.mem__meta time{color:var(--suave);font-weight:700}
+.mem h3{font-family:var(--font-titulo);color:var(--vinho);font-size:1.3rem;line-height:1.25}
+.mem__texto{color:var(--texto);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mem__texto.aberto{display:block}
+.mem__mais{align-self:flex-start;margin-top:4px;color:var(--rosa-esc);font-weight:800;font-size:.9rem}
+
+
+/* ---------- Nossa História (texto único com fotos) ---------- */
+.historia{max-width:720px;margin:0 auto;padding:26px 22px}
+@media(min-width:700px){.historia{padding:38px 46px}}
+.historia__titulo{font-family:var(--font-titulo);font-size:clamp(1.5rem,5.5vw,2rem);color:var(--vinho);text-align:center;line-height:1.25;margin-bottom:6px}
+.historia__parte{margin-top:30px}
+.historia__cap{font-family:var(--font-script);font-size:1.6rem;color:var(--rosa-esc);text-align:center;margin-bottom:8px}
+.historia__texto{font-family:var(--font-titulo);font-size:1.08rem;line-height:1.9;color:var(--texto);text-align:left}
+.historia__parte:first-of-type .historia__texto::first-letter{font-family:var(--font-script);font-size:3.4rem;line-height:.8;float:left;margin:6px 8px 0 0;color:var(--rosa-esc)}
+.historia__fotos{columns:2;column-gap:10px;margin:20px 0}
+@media(min-width:700px){.historia__fotos{columns:3;column-gap:14px}}
+.historia__fotos .foto-btn{break-inside:avoid;margin-bottom:10px;border-radius:16px;overflow:hidden;box-shadow:var(--sombra)}
+.historia__fotos .foto.vazio{border-radius:16px;column-span:all}
+.historia__fim{text-align:center;margin-top:34px;font-family:var(--font-script);font-size:1.8rem;color:var(--rosa-esc)}
+
+
+/* ---------- Escolha de histórias ---------- */
+.mem{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.mem:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(106,30,59,.18)}
+.mem__capa{position:relative}
+.mem__badge{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:5px;background:rgba(60,15,30,.72);color:#fff;font-size:.74rem;font-weight:800;padding:3px 11px 3px 8px;border-radius:99px}
+.mem__badge .ic{width:15px;height:15px}
+.mem--destaque{grid-column:1/-1;border:2px solid rgba(199,154,88,.55)}
+.mem--destaque .selo{background:linear-gradient(135deg,var(--rosa),var(--rosa-esc));color:#fff}
+.historia__voltar{margin-bottom:16px}
+.historia__data{text-align:center;color:var(--suave);font-weight:700;font-size:.85rem}
+.historia__nav{display:flex;justify-content:space-between;gap:10px;max-width:720px;margin:22px auto 0}
+
+
+/* ---------- Botão de história (título + foto do lado) ---------- */
+.hist-botoes{display:grid;gap:14px;max-width:640px;margin:0 auto}
+.hist-btn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:12px 16px 12px 12px;border-radius:24px;background:var(--card);
+  box-shadow:var(--sombra);border:2px solid rgba(199,154,88,.5);transition:transform .25s,box-shadow .25s}
+.hist-btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(106,30,59,.18)}
+.hist-btn__foto{flex:none;width:104px;height:104px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#fde0e4,#fbeadb)}
+.hist-btn__foto .foto{position:absolute;inset:0;aspect-ratio:auto!important}
+.hist-btn__foto .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hist-btn__foto .foto__ph small,.hist-btn__foto .foto__ph span{display:none}
+.hist-btn__txt{flex:1;min-width:0}
+.hist-btn__txt b{display:block;font-family:var(--font-titulo);color:var(--vinho);font-size:1.25rem;line-height:1.25}
+.hist-btn__txt span{display:block;font-size:.85rem;color:var(--suave);margin-top:4px;font-weight:700}
+.hist-btn__seta{flex:none;width:26px;height:26px;color:var(--rosa-esc)}
+
+/* ---------- Motivos ---------- */
+.motivos-topo{text-align:center;margin-bottom:22px}
+.motivos-topo p{color:var(--suave);font-size:.9rem;margin-top:10px}
+.sorteado{margin:18px auto 0;max-width:520px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#fff,#ffe9ee);box-shadow:var(--sombra);text-align:center;animation:pop .5s ease both}
+.sorteado small{color:var(--rosa-esc);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:.72rem}
+.sorteado strong{display:block;font-family:var(--font-titulo);font-size:1.3rem;color:var(--vinho);margin:2px 0 6px}
+.motivos-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.motivos-grade{grid-template-columns:repeat(3,1fr);gap:18px}}
+.motivo{perspective:1000px}
+.motivo__in{display:grid;width:100%;text-align:center;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.motivo.virado .motivo__in{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;padding:16px 14px;border-radius:20px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--sombra)}
+.face.frente{background:linear-gradient(160deg,#fff,#ffe6ec)}
+.face.frente .ic{width:28px;height:28px;color:var(--rosa)}
+.face.frente small{font-weight:800;color:var(--rosa-esc);letter-spacing:1px;text-transform:uppercase;font-size:.68rem}
+.face.frente b{font-family:var(--font-titulo);color:var(--vinho);font-size:1.05rem;line-height:1.25}
+.face.verso{transform:rotateY(180deg);background:linear-gradient(160deg,var(--rosa-esc),var(--vinho));color:#fff;font-size:.9rem;line-height:1.5}
+
+/* ---------- Galeria ---------- */
+.galeria{columns:2;column-gap:12px}
+@media(min-width:700px){.galeria{columns:3;column-gap:16px}}
+.gitem{break-inside:avoid;margin-bottom:12px;border-radius:18px;overflow:hidden;box-shadow:var(--sombra);background:#fff;transition:transform .3s}
+@media(min-width:700px){.gitem{margin-bottom:16px}}
+.gitem:hover{transform:scale(1.02)}
+.gitem__leg{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(60,15,30,.75));color:#fff;font-size:.8rem;font-weight:600}
+.lb{position:fixed;inset:0;z-index:150;background:rgba(40,10,22,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px 48px}
+.lb__fig{max-width:100%;text-align:center}
+.lb__media img{max-width:92vw;max-height:72vh;border-radius:14px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb__fig figcaption{color:#fff;margin-top:14px;font-weight:600}
+.lb__cont{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ffd9e1;font-size:.85rem}
+.lb__btn{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.lb__btn:hover{background:rgba(255,255,255,.28)}
+.lb__fechar{top:14px;right:14px}
+.lb__prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb__next{right:10px;top:50%;transform:translateY(-50%)}
+
+/* ---------- Cartas (envelope + papel) ---------- */
+.env{display:block;position:relative;width:min(320px,82vw);aspect-ratio:3/2;margin:26px auto;perspective:900px}
+.env__corpo{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#f7d6da,#efb9c3);box-shadow:var(--sombra)}
+.env__corpo::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,transparent 49.5%,rgba(255,255,255,.35) 50%) left bottom/50% 100% no-repeat,linear-gradient(to top left,transparent 49.5%,rgba(255,255,255,.35) 50%) right bottom/50% 100% no-repeat}
+.env__aba{position:absolute;top:0;left:0;right:0;height:62%;background:#e99cab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3}
+.env.aberto .env__aba{transform:rotateX(180deg);z-index:0}
+.env__selo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;width:46px;height:46px;border-radius:50%;background:var(--rosa-esc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(106,30,59,.4);animation:pulsar 1.8s ease-in-out infinite}
+.env.aberto .env__selo{opacity:0;transition:opacity .3s}
+.env__dica{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:var(--rosa-esc);font-weight:800;font-size:.9rem}
+.carta{max-width:640px;margin:0 auto}
+.carta.entrando{animation:subirCarta .8s ease both}
+@keyframes subirCarta{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.carta__papel{background-color:#fffdf8;background-image:repeating-linear-gradient(transparent,transparent 33px,rgba(199,154,88,.18) 34px);
+  padding:34px 26px;border-radius:8px;box-shadow:var(--sombra),inset 0 0 0 1px rgba(199,154,88,.25);font-family:var(--font-titulo);font-size:1.02rem;line-height:34px;color:#4b2c36}
+@media(min-width:700px){.carta__papel{padding:40px 48px}}
+.carta__papel p{margin:0 0 34px}
+.carta__papel .saudacao{font-family:var(--font-script);font-size:1.9rem;color:var(--rosa-esc)}
+.carta__papel .assinatura{font-family:var(--font-script);font-size:1.5rem;color:var(--rosa-esc);margin-bottom:0;line-height:1.5}
+.carta__papel .assinatura strong{display:block;font-size:2rem}
+.carta__acoes{text-align:center;margin-top:22px}
+
+/* ---------- Quiz ---------- */
+.quiz-caixa{max-width:640px;margin:0 auto}
+.quiz-intro{text-align:center}
+.quiz-intro .ic{width:54px;height:54px;color:var(--rosa);margin-bottom:8px}
+.quiz-intro p{margin:8px 0 20px;color:var(--suave)}
+.barra{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-bottom:8px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rosa),var(--rosa-esc));transition:width .5s}
+.quiz-num{font-size:.8rem;color:var(--suave);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.quiz-pergunta{font-family:var(--font-titulo);font-size:1.35rem;color:var(--vinho);margin:6px 0 18px;line-height:1.35}
+.opcao{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 16px;border-radius:16px;background:#fff;border:2px solid rgba(184,64,95,.15);margin-bottom:10px;font-weight:700;transition:.2s}
+.opcao:hover{border-color:var(--rosa);transform:translateY(-1px)}
+.opcao__letra{width:30px;height:30px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-weight:800;color:var(--rosa-esc);flex:none;font-size:.85rem}
+.opcao__txt{flex:1}
+.opcao__ico{font-weight:800;font-size:1.1rem}
+.travado .opcao{pointer-events:none}
+.opcao.certa{background:var(--ok-bg);border-color:var(--ok);color:#1d5e45;animation:pop .45s}
+.opcao.certa .opcao__letra{background:var(--ok);color:#fff}
+.opcao.errada{background:var(--erro-bg);border-color:var(--erro);color:#8f2b40;animation:tremer .45s}
+.opcao.errada .opcao__letra{background:var(--erro);color:#fff}
+.opcao.apagada{opacity:.5}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes tremer{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.feedback{margin-top:14px;padding:14px 16px;border-radius:16px;animation:entrada .35s ease both}
+.feedback strong{display:block;font-family:var(--font-titulo);font-size:1.1rem;margin-bottom:2px}
+.feedback.ok{background:var(--ok-bg);color:#1d5e45}
+.feedback.erro{background:var(--erro-bg);color:#8f2b40}
+.quiz-prox{text-align:center;margin-top:16px}
+.resultado{text-align:center}
+.resultado .nota{font-family:var(--font-titulo);font-size:4.2rem;color:var(--rosa-esc);line-height:1}
+.resultado .nota small{font-size:1.6rem;color:var(--suave)}
+.resultado h3{font-family:var(--font-titulo);color:var(--vinho);font-size:1.5rem;margin:10px 0 6px}
+.resultado p{color:var(--texto);margin-bottom:20px}
+.cora-linha{display:flex;gap:4px;justify-content:center;margin:10px 0;font-size:1.5rem}
+.cora-linha .cheio{color:var(--rosa-esc)}
+.cora-linha .vazio{color:#e9cfd5}
+
+/* ---------- Carta de aniversário (bloqueada) ---------- */
+.trava{text-align:center;max-width:620px;margin:0 auto}
+.trava__cadeado{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#ffe3e9);color:var(--rosa-esc);box-shadow:var(--sombra);animation:pulsar 2.4s ease-in-out infinite}
+.trava__cadeado .ic{width:38px;height:38px}
+.trava h3{font-family:var(--font-titulo);font-size:1.6rem;color:var(--vinho);margin-bottom:8px}
+.trava p{color:var(--texto)}
+.contagem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px auto 8px;max-width:440px}
+.contagem div{background:#fff;border-radius:16px;padding:14px 4px;box-shadow:0 6px 16px rgba(106,30,59,.1)}
+.contagem b{display:block;font-family:var(--font-titulo);font-size:1.8rem;color:var(--rosa-esc);line-height:1.1}
+.contagem span{font-size:.68rem;color:var(--suave);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.trava .alvo{margin-top:16px;font-weight:800;color:var(--rosa-esc)}
+.parabens{text-align:center;font-family:var(--font-script);font-size:2rem;color:var(--rosa-esc)}
+
+/* ---------- Aviso (toast) ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--h-abas) + 26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:180;
+  background:var(--vinho);color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-weight:700;max-width:92vw;text-align:center}
+@media(min-width:700px){.toast{bottom:30px}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+
+<!-- Ícones (não precisa mexer) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.9 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07-1.09 1.07C6.75 16.64 5.88 17 4.96 17c-.73 0-1.4-.23-1.96-.61V21c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-4.61c-.56.38-1.23.61-1.96.61-.92 0-1.79-.36-2.44-1.01zM18 9h-5V7h-2v2H6c-1.66 0-3 1.34-3 3v1.54c0 1.08.88 1.96 1.96 1.96.52 0 1.02-.2 1.38-.57l2.14-2.13 2.13 2.13c.74.74 2.03.74 2.77 0l2.14-2.13 2.13 2.13c.37.37.86.57 1.38.57 1.08 0 1.96-.88 1.96-1.96V12C21 10.34 19.66 9 18 9z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+</svg>
+
+<noscript><p style="padding:40px;text-align:center">Este presente precisa de JavaScript ativado para abrir 💗</p></noscript>
+
+<div class="coracoes" id="coracoes" aria-hidden="true"></div>
+
+<!-- ============================ CAPA DE BOAS-VINDAS ============================ -->
+<div class="capa" id="capa" role="dialog" aria-label="Boas-vindas">
+  <div class="capa__in">
+    <div class="capa__coracao" aria-hidden="true"><svg><use href="#i-heart"></use></svg></div>
+    <p class="script">Para você,</p>
+    <!-- [EDITAR] o nome vem de CONFIG.nomeDela -->
+    <h1 data-nome-dela>Gabriela</h1>
+    <!-- [EDITAR] texto da capa -->
+    <p class="capa__txt">Preparei um cantinho só nosso. Coloque os fones, respire fundo e abra com carinho.</p>
+    <button class="btn btn--grande" id="btnAbrir" type="button"><svg class="ic"><use href="#i-heart"></use></svg> Abrir meu presente</button>
+  </div>
+</div>
+
+<!-- ============================ ABAS ============================ -->
+<nav class="abas" id="abas" role="tablist" aria-label="Seções do site">
+  <button class="aba" role="tab" data-aba="inicio"     aria-selected="true"  aria-controls="p-inicio"><svg class="ic"><use href="#i-home"></use></svg><span>Início</span></button>
+  <button class="aba" role="tab" data-aba="historias"  aria-selected="false" aria-controls="p-historias"><svg class="ic"><use href="#i-book"></use></svg><span>Histórias</span></button>
+  <button class="aba" role="tab" data-aba="motivos"    aria-selected="false" aria-controls="p-motivos"><svg class="ic"><use href="#i-star"></use></svg><span>Motivos</span></button>
+  <button class="aba" role="tab" data-aba="galeria"    aria-selected="false" aria-controls="p-galeria"><svg class="ic"><use href="#i-image"></use></svg><span>Galeria</span></button>
+  <button class="aba" role="tab" data-aba="cartinha"   aria-selected="false" aria-controls="p-cartinha"><svg class="ic"><use href="#i-mail"></use></svg><span>Cartinha</span></button>
+  <button class="aba" role="tab" data-aba="quiz"       aria-selected="false" aria-controls="p-quiz"><svg class="ic"><use href="#i-quiz"></use></svg><span>Quiz</span></button>
+  <button class="aba" role="tab" data-aba="aniversario" aria-selected="false" aria-controls="p-aniversario"><svg class="ic" id="icAniversario"><use href="#i-lock"></use></svg><span>Cápsula</span></button>
+</nav>
+
+<main class="conteudo">
+
+<!-- ================================================================
+     1. INÍCIO / BOAS-VINDAS
+     ================================================================ -->
+<section class="painel ativo" id="p-inicio" role="tabpanel">
+  <div class="hero">
+    <p class="script">Bem-vinda ao nosso cantinho,</p>
+    <h1 data-nome-dela>Gabriela</h1>
+
+    <!-- [EDITAR] mensagem inicial carinhosa -->
+    <p class="hero__texto">
+      Oi, meu amor! Esse cantinho foi feito só pra você. Aqui estão a nossa história, os motivos que me fazem
+      te escolher todos os dias, as nossas fotos e uma cápsula do tempo, guardada para o seu aniversário do ano que vem.
+      Fica à vontade, clica em tudo e lembra: eu te amo muito. 💗
+    </p>
+
+  </div>
+
+  <h2 class="sub-secao">Por onde você quer começar?</h2>
+  <div class="atalhos">
+    <button class="atalho" data-ir="historias" type="button"><svg class="ic"><use href="#i-book"></use></svg><b>Nossas Histórias</b><span>Toque para ler</span></button>
+    <button class="atalho" data-ir="motivos" type="button"><svg class="ic"><use href="#i-star"></use></svg><b>Por que te escolho</b><span>Todos os dias, de novo</span></button>
+    <button class="atalho" data-ir="galeria" type="button"><svg class="ic"><use href="#i-image"></use></svg><b>Nossa Galeria</b><span>Fotos pra lembrar e sorrir</span></button>
+    <button class="atalho" data-ir="cartinha" type="button"><svg class="ic"><use href="#i-mail"></use></svg><b>Cartinha pra você</b><span>Escrita com o coração</span></button>
+    <button class="atalho" data-ir="quiz" type="button"><svg class="ic"><use href="#i-quiz"></use></svg><b>Quiz de Casal</b><span>Será que você sabe tudo?</span></button>
+    <button class="atalho" data-ir="aniversario" type="button"><svg class="ic"><use href="#i-cake"></use></svg><b>Cápsula do tempo</b><span>Para abrir em <span data-data-aniversario>26/12/2027</span></span></button>
+  </div>
+  <p class="rodape">Feito com amor por <span data-seu-nome>Mumu</span> 💗</p>
+</section>
+
+<!-- ================================================================
+     2. NOSSAS HISTÓRIAS  (conteúdo no script: HISTORIAS)
+     ================================================================ -->
+<section class="painel" id="p-historias" role="tabpanel">
+  <!-- Tela de escolha: um botão por história (título + foto do lado) -->
+  <div id="histMenu">
+    <div class="cab">
+      <p class="script">Era uma vez...</p>
+      <h2>Nossas Histórias</h2>
+      <p>Toque na história para ler.</p>
+    </div>
+    <div class="hist-botoes" id="histBotoes"></div>
+  </div>
+
+  <!-- Tela de leitura: o texto inteiro da história escolhida -->
+  <div id="histLeitura" hidden>
+    <button class="btn btn--suave historia__voltar" id="histVoltar" type="button">‹ Voltar às histórias</button>
+    <article class="historia card" id="historia"></article>
+    <div class="historia__nav">
+      <button class="btn btn--suave" id="histAnt" type="button">‹ Anterior</button>
+      <button class="btn btn--suave" id="histProx" type="button">Próxima ›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     3. POR QUE TE ESCOLHO TODOS OS DIAS  (conteúdo no script: MOTIVOS)
+     ================================================================ -->
+<section class="painel" id="p-motivos" role="tabpanel">
+  <div class="cab">
+    <p class="script">Todos os dias, de novo</p>
+    <h2>Por que te escolho todos os dias</h2>
+    <p>Toque em cada cartão para virar e descobrir um motivo. Ou deixe o destino escolher um pra você.</p>
+  </div>
+  <div class="motivos-topo">
+    <button class="btn" id="btnSortear" type="button"><svg class="ic"><use href="#i-heart"></use></svg> Sortear um motivo</button>
+    <div class="sorteado" id="sorteado" hidden></div>
+    <p id="motivosContador"></p>
+  </div>
+  <div class="motivos-grade" id="motivosGrade"></div>
+</section>
+
+<!-- ================================================================
+     4. NOSSA GALERIA  (conteúdo no script: GALERIA)
+     ================================================================ -->
+<section class="painel" id="p-galeria" role="tabpanel">
+  <div class="cab">
+    <p class="script">Imagens que contam a nossa história</p>
+    <h2>Nossa Galeria</h2>
+    <p>Toque em qualquer foto para ver em tamanho grande. Deslize para os lados para passar.</p>
+  </div>
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<!-- ================================================================
+     5. CARTINHA PRA VOCÊ
+     [EDITAR] Troque os parágrafos dentro de <div class="carta__papel">.
+     Cada <p> é um parágrafo. Para negrito use <strong>, para itálico <em>.
+     ================================================================ -->
+<section class="painel" id="p-cartinha" role="tabpanel">
+  <div class="cab">
+    <p class="script">Escrita com o coração</p>
+    <h2>Cartinha pra você</h2>
+  </div>
+
+  <button class="env" id="cartaEnv" type="button" aria-label="Abrir a cartinha">
+    <span class="env__corpo"></span><span class="env__aba"></span>
+    <span class="env__selo"><svg class="ic"><use href="#i-heart"></use></svg></span>
+    <span class="env__dica">Toque para abrir</span>
+  </button>
+
+  <div class="carta" id="cartaWrap" hidden>
+    <div class="carta__papel">
+      <p class="saudacao">Meu amor, <span data-apelido-dela>Bibi</span>,</p>
+
+      <!-- ▼▼▼ [EDITAR] TEXTO DA CARTA — substitua os parágrafos abaixo ▼▼▼ -->
+      <p>Eu comecei a escrever esta carta várias vezes, e todas terminavam do mesmo jeito: com gratidão por você existir na minha vida.</p>
+      <p>Lá em 20/06/2024 eu mandei uma mensagem sem imaginar que ela mudaria tudo. Você demorou 4 minutinhos para responder, e eu aprendi ali que alguns minutos podem valer uma vida inteira. Desde então, cada conversa, cada foto e cada dia ao seu lado foram me ensinando o que é ser feliz de verdade.</p>
+      <p>No dia 15/07/2024, no nosso primeiro beijo, o mundo ficou em silêncio e eu tive certeza de que queria você por perto. Hoje eu sei: o que sinto por você cresce sempre, e a palavra “amor” já saiu da minha boca tantas vezes que perdi a conta.</p>
+      <p>Obrigado por me escolher, por me cuidar e por ser a minha parte favorita de cada dia. Eu te escolho de volta, todos os dias, sem pensar duas vezes.</p>
+      <!-- ▲▲▲ FIM DO TEXTO DA CARTA ▲▲▲ -->
+
+      <p class="assinatura">Com todo o meu amor,<strong data-seu-nome>Mumu</strong></p>
+    </div>
+    <div class="carta__acoes"><button class="btn btn--suave" id="cartaFechar" type="button">Guardar a carta</button></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     6. QUIZ DE CASAL  (perguntas no script: QUIZ e RESULTADOS)
+     ================================================================ -->
+<section class="painel" id="p-quiz" role="tabpanel">
+  <div class="cab">
+    <p class="script">Teste de cumplicidade</p>
+    <h2>Quiz de Casal</h2>
+  </div>
+  <div class="quiz-caixa">
+    <div class="card quiz-intro" id="quizInicio">
+      <svg class="ic"><use href="#i-quiz"></use></svg>
+      <h3 style="font-family:var(--font-titulo);color:var(--vinho);font-size:1.5rem">Será que você sabe tudo sobre a gente?</h3>
+      <p>São <b id="quizTotal">10</b> perguntas sobre a nossa história. Você descobre na hora se acertou. Valendo um montão de amor! 💗</p>
+      <button class="btn btn--grande" id="quizComecar" type="button">Começar o quiz</button>
+    </div>
+
+    <div class="card" id="quizJogo" hidden>
+      <div class="barra" aria-hidden="true"><i id="quizBarra"></i></div>
+      <div class="quiz-num" id="quizNum"></div>
+      <h3 class="quiz-pergunta" id="quizPergunta"></h3>
+      <div id="quizOpcoes"></div>
+      <div id="quizFeedback" aria-live="polite"></div>
+      <div class="quiz-prox" id="quizProxWrap" hidden><button class="btn" id="quizProx" type="button"></button></div>
+    </div>
+
+    <div class="card resultado" id="quizResultado" hidden>
+      <div class="nota"><span id="resNota">0</span><small>/<span id="resTotal">10</span></small></div>
+      <div class="cora-linha" id="resCora" aria-hidden="true"></div>
+      <h3 id="resTitulo"></h3>
+      <p id="resTexto"></p>
+      <button class="btn" id="quizRefazer" type="button">Jogar de novo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     7. CARTA DO PRÓXIMO ANIVERSÁRIO (bloqueada até CONFIG.liberacaoCarta)
+     ================================================================ -->
+<section class="painel" id="p-aniversario" role="tabpanel">
+  <div class="cab">
+    <p class="script">Guardada com carinho</p>
+    <h2>Cápsula do Tempo</h2>
+  </div>
+
+  <!-- ESTADO BLOQUEADO: contagem regressiva -->
+  <div class="card trava" id="aniBloqueada">
+    <div class="trava__cadeado"><svg class="ic"><use href="#i-lock"></use></svg></div>
+    <h3>Ainda não é a hora, meu amor 💛</h3>
+    <!-- [EDITAR] mensagem carinhosa do bloqueio -->
+    <p>Esta é a sua cápsula do tempo. Escrevi uma carta especial só pra você, mas ela só poderá ser aberta no <strong>seu próximo aniversário, em <span data-data-aniversario>26/12/2027</span></strong>.
+       Até lá, guarda ela no coração. Eu garanto que vale a espera. 🎁</p>
+    <div class="contagem" aria-live="off">
+      <div><b id="cDias">0</b><span>dias</span></div>
+      <div><b id="cHoras">00</b><span>horas</span></div>
+      <div><b id="cMin">00</b><span>min</span></div>
+      <div><b id="cSeg">00</b><span>seg</span></div>
+    </div>
+    <p class="alvo">Liberação automática em <span data-data-aniversario>26/12/2027</span></p>
+  </div>
+
+  <!-- ESTADO LIBERADO (aparece sozinho a partir da data) -->
+  <div id="aniLiberada" hidden>
+    <p class="parabens">Feliz aniversário, <span data-apelido-dela>Bibi</span>! 🎂</p>
+    <button class="env" id="aniEnv" type="button" aria-label="Abrir a carta de aniversário">
+      <span class="env__corpo"></span><span class="env__aba"></span>
+      <span class="env__selo"><svg class="ic"><use href="#i-heart"></use></svg></span>
+      <span class="env__dica">Toque para abrir sua carta</span>
+    </button>
+    <div class="carta" id="aniCartaWrap" hidden>
+      <div class="carta__papel" id="aniCarta"></div>
+      <div class="carta__acoes"><button class="btn btn--suave" id="aniFechar" type="button">Guardar a carta</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================================
+     CARTA DE ANIVERSÁRIO — TEXTO (fica "escondido" até a liberação)
+     [EDITAR] Troque os parágrafos abaixo pelo texto definitivo.
+     Obs.: o texto continua dentro do arquivo; o bloqueio é uma surpresa
+     para o uso normal, não um cofre contra quem abrir o código-fonte.
+     ================================================================ -->
+<template id="tplCartaAniversario">
+  <p class="saudacao">Feliz aniversário, meu amor!</p>
+
+  <!-- ▼▼▼ [EDITAR] TEXTO DA CARTA DE ANIVERSÁRIO ▼▼▼ -->
+  <p>Escrevi esta carta em novembro de 2026, sabendo que você só a leria hoje, no seu aniversário de 2027. Tentei imaginar quem eu seria agora e quanta coisa boa teríamos vivido, e a única certeza que tive foi essa: você continua sendo a melhor parte da minha vida.</p>
+  <p>Hoje é o seu dia, e eu queria que o mundo inteiro soubesse o quanto você é especial. Obrigado por cada risada, cada abraço e cada dia ao seu lado desde 20/06/2024.</p>
+  <p>Que o seu próximo ano seja cheio de sonhos realizados, de paz e de muito amor. Eu estarei aqui, torcendo e vivendo cada um deles com você.</p>
+  <!-- ▲▲▲ FIM DO TEXTO ▲▲▲ -->
+
+  <p class="assinatura">Para sempre com você,<strong data-seu-nome>Mumu</strong></p>
+</template>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizador de fotos">
+  <button class="lb__btn lb__fechar" id="lbFechar" type="button" aria-label="Fechar"><svg class="ic"><use href="#i-close"></use></svg></button>
+  <button class="lb__btn lb__prev" id="lbPrev" type="button" aria-label="Foto anterior"><svg class="ic"><use href="#i-left"></use></svg></button>
+  <button class="lb__btn lb__next" id="lbNext" type="button" aria-label="Próxima foto"><svg class="ic"><use href="#i-right"></use></svg></button>
+  <figure class="lb__fig"><div class="lb__media" id="lbMedia"></div><figcaption id="lbLegenda"></figcaption></figure>
+  <div class="lb__cont" id="lbCont"></div>
+</div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+/* ==========================================================================
+   ██████  CONTEÚDO EDITÁVEL  ██████
+   Tudo o que você vai trocar fica aqui em cima, nesta parte do arquivo.
+   ========================================================================== */
+
+/* -------------------- 1) CONFIG: nomes e datas [EDITAR] -------------------- */
+const CONFIG = {
+  nomeDela: 'Gabriela',                        // [EDITAR] o nome dela (aparece em vários lugares)
+  apelidoDela: 'Bibi',                     // [EDITAR] apelido carinhoso dela (usado na cartinha)
+  seuNome:  'Mumu',                        // [EDITAR] o seu nome/apelido (assinaturas das cartas)
+
+  // [EDITAR] Data especial do relacionamento (AAAA-MM-DD). Alimenta o contador da tela inicial.
+  // Exemplo provisório: 15/07/2024 (primeiro beijo). Troque pela data que vocês comemoram.
+  dataRelacionamento: '2024-07-15',
+  rotuloDataEspecial: 'Nossa data especial',
+
+  // Liberação da carta de aniversário (horário de Brasília, UTC-03:00).
+  // A carta abre automaticamente a partir de 26/12/2027 às 00:00.
+  liberacaoCarta: '2027-12-26T00:00:00-03:00',
+  textoDataAniversario: '26/12/2027',
+
+  // PARA TESTAR a carta liberada: coloque uma data aqui, ex.: '2027-12-26T00:00:00-03:00'.
+  // ⚠️ VOLTE PARA null ANTES DE ENVIAR O SITE PARA ELA.
+  dataSimulada: null,
+
+  mostrarCapa: true                        // true = tela "Abrir meu presente"
+};
+
+/* -------------------- 3) HISTORIAS (aba "Nossas Histórias") [EDITAR] --------------------
+   Cada história aparece como um BOTÃO (título + foto do lado). Ao tocar, abre o texto INTEIRO.
+   titulo: nome no botão          | subtitulo: frase pequena embaixo do título (opcional)
+   capa:   foto do botão (ex.: 'fotos/mini/galeria-46.jpg'; deixe '' para um espaço reservado)
+   texto:  a história inteira. Para separar parágrafos use <br><br>.  (pode usar <em>itálico</em>)
+   fotos:  fotos opcionais que aparecem no fim do texto. Ex.: ['fotos/galeria-07.jpg'] (ou [] para nenhuma)
+   fotosNoInicio: true  -> as fotos aparecem ANTES do texto, em vez de no fim (opcional)
+   Para adicionar outra história, copie um bloco { ... } inteiro.                                    */
+const HISTORIAS = [
+  { titulo: 'A história de Bibi e Mumu',
+    subtitulo: 'Toque para ler',
+    capa: 'fotos/mini/galeria-46.jpg',
+    fotos: [],
+    texto: 'Era uma vez um belo casal, Bibi e Mumu. Eles viveram uma história de amor juntos muito linda, que nunca se acabou. A história de Bibi e Mumu começou em uma bela igreja, e foi lá que Deus uniu o casal mais lindo desse mundo, que de lá pra frente iria viver a história de amor mais perfeita que esse mundo já viu. Quando Mumu viu aquela mulher maravilhosa, logo se apaixonou de primeira vista. Quando chegou em casa, procurou uma das redes sociais daquela linda mulher e logo achou. No mesmo dia teve um jogo do Cruzeiro contra o Fluminense, onde o Cruzeiro ganhou por 2x0 e, por coincidência, Bibi e Mumu torciam para o Cruzeiro, e logo Mumu já mandou uma mensagem para ela comentando sobre um dos lances do jogo. E depois disso, uma linda história de amor se formaria.<br><br>Bibi e Mumu conversavam todos os dias, do bom dia ao boa noite, mandavam áudios contando de madrugada e começaram a se ver. A primeira vez que eles se viram fora da igreja foi em uma quadrilha no bairro onde moravam, e depois disso foram se encontrando mais vezes. Tinha um lugar no mesmo bairro que se chamava Numar, onde tinha algumas quadras de areia. Um dia, Bibi e suas amigas foram nessa quadra e Mumu falou que passaria lá para ver Bibi. E assim foi feito: passou lá pra ver ela e ficaram conversando, nem vendo o tempo passar. Mas Mumu precisava ir para a sua academia e, na hora de se despedir, eles se beijaram. E se ali Mumu já estava apaixonado, naquele momento esse seu amor se multiplicou e, depois disso, foram só felicidades, e conversavam sobre tudo e todos.<br><br>Depois de um tempo conversando, eles resolveram contar para os pais da Bibi sobre o relacionamento deles. No dia de contar, não sabiam quem estava mais nervoso: se era a Bibi de falar com seus pais, ou Mumu de saber o que eles iriam falar. Mas, graças a Deus, deu tudo certo. Aquele casal sempre foi abençoado por Deus. Depois disso, Mumu e os pais dela conversaram pessoalmente e, após isso, foram só felicidades juntos.' },
+
+  { titulo: 'Itaguara: o nosso cantinho',
+    subtitulo: 'Toque para ler',
+    capa: 'fotos/mini/galeria-11.jpg',
+    fotos: [],
+    texto: 'Lembro até hoje do dia em que você me chamou para ir para Itaguara pela primeira vez, e eu nem pensei duas vezes antes de aceitar. Eu queria muito ir, ficava curioso para saber como era esse lugar de que você tanto falava, kkkk. Arrumei minhas coisas o mais rápido possível e fui com vocês, feliz da vida. Quando cheguei lá, fiquei mais feliz do que eu imaginava. Fiquei muito feliz de estar lá com você e poder passar um dia inteiro com você, te dar bom dia e boa noite não pelo telefone, e sim com você vindo me acordar, me dando um beijo e um abraço: o melhor bom dia do mundo inteiro. No boa noite, nós dávamos um abraço e um beijo e íamos dormir (infelizmente não juntos, kkkk). Aqueles dias em que eu fiquei lá com você e nós andávamos por lá, tudo foi TÃO incrível. E as outras vezes que fomos lá também foram muito boas, todas as vezes foram incríveis. Eu gosto demais dessa sensação de poder passar o dia inteiro com você, de poder ir lá na Aroeira três vezes por dia e ir na pedra duas, e não pode esquecer da laje também, kkkk. Gosto demais disso tudo que envolve nós dois juntos, amor. Eu te amo mais que tudo nesse mundo, você é tudo na minha vida e é tudo para mim. Eu te amo DEMAIS ❤️' },
+
+  { titulo: 'A primeira vez lá em casa',
+    subtitulo: 'Toque para ler',
+    capa: 'fotos/mini/galeria-44.jpg',
+    fotos: ['fotos/galeria-41.jpg'],
+    texto: 'Amor, não consigo esquecer também da primeira vez que você foi lá em casa, antes de nós irmos para o aniversário do meu primo. Mal sabíamos que seria uma de muitas vezes, e todas incríveis. Lembro que tiramos uma foto juntos no espelho do meu quarto, mas a foto ficou com a qualidade horrível, kkk. Só vimos isso quando você já estava na sua casa, e nós ficamos ansiosos e com medo, para ver quando você iria poder ir lá de novo e quanto tempo isso ia demorar para podermos repetir a foto com uma qualidade melhor, KKKKK. E dito e feito: quando você voltou lá, tiramos um monte de fotos iguais no espelho, e confesso que até hoje é uma das minhas fotos favoritas, pois eu sei o quanto eu fiquei feliz quando a gente conseguiu tirar, e elas ficam tão lindas. Mas também, né, com a namorada incrível e maravilhosa que eu tenho, não tinha como esperar menos que isso, KKK' },
+
+  { titulo: 'Nosso dia em Ouro Preto',
+    subtitulo: 'Toque para ler',
+    capa: 'fotos/mini/galeria-26.jpg',
+    fotos: ['fotos/galeria-27.jpg'],
+    fotosNoInicio: true,
+    texto: 'Nossa, amor, eu gosto muito das fotos nossas, mas aquela em Ouro Preto é diferente, viu. Aquele dia inteiro foi incrível: poder ir a um lugar tão lindo e especial como aquele, com o amor da minha vida, é incrível. Gostei tanto de ficar lá andando com você, conhecendo os lugares, as igrejas e tudo (só não gostei do calor que estava, kkk). Mas, nossa, eu gostei demais de poder passar o dia com você como nós passamos lá, visitando e passando por todos os lugares possíveis, kkkk. E depois, no final do dia, nós tiramos aquela foto linda de que nós gostamos tanto. Já quero voltar lá de novo com você, para podermos tirar muito mais fotos lindas como aquela.' },
+
+  { titulo: 'Jogo do Cruzeiro',
+    subtitulo: 'Toque para ler',
+    capa: 'fotos/mini/galeria-03.jpg',
+    fotos: ['fotos/galeria-02.jpg', 'fotos/galeria-04.jpg'],
+    texto: 'Eu lembro de quando começamos a namorar e nós sempre falávamos do quanto queríamos ir a um jogo do Cruzeiro juntos e poder dar um beijo quando saísse um gol do Cruzeiro. E, graças a Deus, nós conseguimos fazer isso (e ver o Cruzeiro ganhar), mesmo você não acreditando, kkkk. Eu gostei demais de poder ir ao jogo com você, mesmo eu ficando daquele jeito que eu fico em todo jogo (ansioso e nervoso). Eu gostei MUITO de poder ir naquele jogo com você e poder te dar um beijo no gol do Cruzeiro, e espero poder ir ainda a muitos jogos do Cruzeiro com você e te dar muitos beijos após gol do Cruzeiro. Eu amo estar com você, amor 💕' }
+];
+
+/* -------------------- 4) MOTIVOS [EDITAR] --------------------
+   titulo: frase curta (aparece na frente do cartão)
+   texto:  explicação (aparece ao virar o cartão)
+   Copie/cole linhas para ter mais cartões.                                            */
+const MOTIVOS = [
+  { titulo: 'O seu sorriso',        texto: 'Ele muda o meu dia inteiro. Basta você sorrir e o resto fica pequeno.' },
+  { titulo: 'O seu jeito de cuidar', texto: 'Você cuida de mim até quando eu nem percebo que preciso.' },
+  { titulo: 'Nossas conversas',     texto: 'Desde a primeira mensagem, conversar com você é o meu lugar favorito.' },
+  { titulo: 'A sua risada',         texto: 'É a minha música preferida, e eu faria qualquer coisa para ouvi-la mais vezes.' },
+  { titulo: 'O seu abraço',         texto: 'Ele resolve tudo. Cansaço, dúvida, saudade... tudo cabe ali.' },
+  { titulo: 'Você me inspira',      texto: 'Ao seu lado eu quero ser uma pessoa melhor, todos os dias.' },
+  { titulo: 'Os nossos planos',     texto: 'Eu amo imaginar o nosso futuro, e amo mais ainda saber que você está nele.' },
+  { titulo: 'A sua paciência',      texto: 'Você me entende, me espera e me acolhe, mesmo quando eu não facilito.' },
+  { titulo: 'Nossa cumplicidade',   texto: 'Do filme da Chapeuzinho às cerca de 93 fotos no primeiro mês: a gente combina em tudo.' },
+  { titulo: 'Você é o meu lar',     texto: 'Eu me sinto em casa quando estou com você, esteja onde estivermos.' },
+  { titulo: 'Nossas bobeiras',      texto: 'Os momentos bobos que ninguém entende, só a gente. Esses valem ouro.' },
+  { titulo: 'Simplesmente você',    texto: 'Porque não existe um motivo só. Existe você, inteira, do seu jeito.' }
+];
+
+/* -------------------- 5) GALERIA [EDITAR] --------------------
+   foto: imagem grande (abre no zoom)   mini: miniatura leve (aparece na grade)
+   legenda: texto curto (opcional; vazio = sem legenda). As fotos estão em ordem de data.
+   Para mover uma foto para uma história, copie o caminho dela (ex.: 'fotos/galeria-07.jpg')
+   para o campo  fotos:  da história desejada em HISTORIAS.                              */
+const GALERIA = [
+  { foto: 'fotos/galeria-01.jpg', mini: 'fotos/mini/galeria-01.jpg', legenda: '' },
+  { foto: 'fotos/galeria-02.jpg', mini: 'fotos/mini/galeria-02.jpg', legenda: '' },
+  { foto: 'fotos/galeria-03.jpg', mini: 'fotos/mini/galeria-03.jpg', legenda: '' },
+  { foto: 'fotos/galeria-04.jpg', mini: 'fotos/mini/galeria-04.jpg', legenda: '' },
+  { foto: 'fotos/galeria-05.jpg', mini: 'fotos/mini/galeria-05.jpg', legenda: '' },
+  { foto: 'fotos/galeria-06.jpg', mini: 'fotos/mini/galeria-06.jpg', legenda: '' },
+  { foto: 'fotos/galeria-07.jpg', mini: 'fotos/mini/galeria-07.jpg', legenda: '' },
+  { foto: 'fotos/galeria-08.jpg', mini: 'fotos/mini/galeria-08.jpg', legenda: '' },
+  { foto: 'fotos/galeria-09.jpg', mini: 'fotos/mini/galeria-09.jpg', legenda: '' },
+  { foto: 'fotos/galeria-10.jpg', mini: 'fotos/mini/galeria-10.jpg', legenda: '' },
+  { foto: 'fotos/galeria-11.jpg', mini: 'fotos/mini/galeria-11.jpg', legenda: '' },
+  { foto: 'fotos/galeria-12.jpg', mini: 'fotos/mini/galeria-12.jpg', legenda: '' },
+  { foto: 'fotos/galeria-13.jpg', mini: 'fotos/mini/galeria-13.jpg', legenda: '' },
+  { foto: 'fotos/galeria-14.jpg', mini: 'fotos/mini/galeria-14.jpg', legenda: '' },
+  { foto: 'fotos/galeria-15.jpg', mini: 'fotos/mini/galeria-15.jpg', legenda: '' },
+  { foto: 'fotos/galeria-16.jpg', mini: 'fotos/mini/galeria-16.jpg', legenda: '' },
+  { foto: 'fotos/galeria-17.jpg', mini: 'fotos/mini/galeria-17.jpg', legenda: '' },
+  { foto: 'fotos/galeria-18.jpg', mini: 'fotos/mini/galeria-18.jpg', legenda: '' },
+  { foto: 'fotos/galeria-19.jpg', mini: 'fotos/mini/galeria-19.jpg', legenda: '' },
+  { foto: 'fotos/galeria-20.jpg', mini: 'fotos/mini/galeria-20.jpg', legenda: '' },
+  { foto: 'fotos/galeria-21.jpg', mini: 'fotos/mini/galeria-21.jpg', legenda: '' },
+  { foto: 'fotos/galeria-22.jpg', mini: 'fotos/mini/galeria-22.jpg', legenda: '' },
+  { foto: 'fotos/galeria-23.jpg', mini: 'fotos/mini/galeria-23.jpg', legenda: '' },
+  { foto: 'fotos/galeria-24.jpg', mini: 'fotos/mini/galeria-24.jpg', legenda: '' },
+  { foto: 'fotos/galeria-25.jpg', mini: 'fotos/mini/galeria-25.jpg', legenda: '' },
+  { foto: 'fotos/galeria-26.jpg', mini: 'fotos/mini/galeria-26.jpg', legenda: '' },
+  { foto: 'fotos/galeria-27.jpg', mini: 'fotos/mini/galeria-27.jpg', legenda: '' },
+  { foto: 'fotos/galeria-28.jpg', mini: 'fotos/mini/galeria-28.jpg', legenda: '' },
+  { foto: 'fotos/galeria-29.jpg', mini: 'fotos/mini/galeria-29.jpg', legenda: '' },
+  { foto: 'fotos/galeria-30.jpg', mini: 'fotos/mini/galeria-30.jpg', legenda: '' },
+  { foto: 'fotos/galeria-31.jpg', mini: 'fotos/mini/galeria-31.jpg', legenda: '' },
+  { foto: 'fotos/galeria-32.jpg', mini: 'fotos/mini/galeria-32.jpg', legenda: '' },
+  { foto: 'fotos/galeria-33.jpg', mini: 'fotos/mini/galeria-33.jpg', legenda: '' },
+  { foto: 'fotos/galeria-34.jpg', mini: 'fotos/mini/galeria-34.jpg', legenda: '' },
+  { foto: 'fotos/galeria-35.jpg', mini: 'fotos/mini/galeria-35.jpg', legenda: '' },
+  { foto: 'fotos/galeria-36.jpg', mini: 'fotos/mini/galeria-36.jpg', legenda: '' },
+  { foto: 'fotos/galeria-37.jpg', mini: 'fotos/mini/galeria-37.jpg', legenda: '' },
+  { foto: 'fotos/galeria-38.jpg', mini: 'fotos/mini/galeria-38.jpg', legenda: '' },
+  { foto: 'fotos/galeria-39.jpg', mini: 'fotos/mini/galeria-39.jpg', legenda: '' },
+  { foto: 'fotos/galeria-40.jpg', mini: 'fotos/mini/galeria-40.jpg', legenda: '' },
+  { foto: 'fotos/galeria-41.jpg', mini: 'fotos/mini/galeria-41.jpg', legenda: '' },
+  { foto: 'fotos/galeria-42.jpg', mini: 'fotos/mini/galeria-42.jpg', legenda: '' },
+  { foto: 'fotos/galeria-43.jpg', mini: 'fotos/mini/galeria-43.jpg', legenda: '' },
+  { foto: 'fotos/galeria-44.jpg', mini: 'fotos/mini/galeria-44.jpg', legenda: '' },
+  { foto: 'fotos/galeria-45.jpg', mini: 'fotos/mini/galeria-45.jpg', legenda: '' },
+  { foto: 'fotos/galeria-46.jpg', mini: 'fotos/mini/galeria-46.jpg', legenda: '' }
+];
+
+/* -------------------- 6) QUIZ [EDITAR] --------------------
+   opcoes:  lista de alternativas
+   correta: posição da alternativa certa (0 = primeira, 1 = segunda, 2 = terceira, 3 = quarta)
+   acerto / erro: mensagens personalizadas (opcionais; se faltar, usa as mensagens padrão)  */
+const QUIZ = [
+  { // Pergunta 1 — conforme enviado
+    pergunta: 'Que dia foi que eu mandei a primeira mensagem?',
+    opcoes: ['15/06/2024', '20/06/2024', '25/06/2024', '02/07/2024'],
+    correta: 1, // 20/06/2024
+    acerto: 'Isso! Dia 20/06/2024 foi onde tudo começou. Uma mensagem que mudou a minha vida 💌',
+    erro:   'Ops! Foi em 20/06/2024, a mensagem mais importante que eu já mandei 💌'
+  },
+  { // Pergunta 2 — conforme enviado
+    pergunta: 'Qual foi o dia da nossa primeira foto juntos?',
+    opcoes: ['01/07/2024', '06/07/2024', '10/07/2024', '20/07/2024'],
+    correta: 1, // 06/07/2024
+    acerto: 'Certinho! 06/07/2024, a primeira de muitas fotos juntos 📸',
+    erro:   'Quase! Foi em 06/07/2024, nossa primeira foto juntos 📸'
+  },
+  { // Pergunta 3 — conforme enviado
+    pergunta: 'Que dia foi o nosso primeiro beijo?',
+    opcoes: ['06/07/2024', '12/07/2024', '15/07/2024', '22/07/2024'],
+    correta: 2, // 15/07/2024
+    acerto: 'Acertou! 15/07/2024, um beijo que eu nunca vou esquecer 💋',
+    erro:   'Foi em 15/07/2024... e eu me lembro de cada segundo 💋'
+  },
+  { // Pergunta 4
+    pergunta: 'Quantas vezes APROXIMADAMENTE a gente já falou a palavra amor?',
+    opcoes: ['Cerca de 410 mil', 'Cerca de 442 mil', 'Cerca de 470 mil', 'Cerca de 500 mil'],
+    correta: 1, // Cerca de 442 mil
+    acerto: 'Acertou! E mesmo assim é pouco perto de quantas vezes eu ainda quero falar 💗',
+    erro:   'Errou, mas tudo bem: a contagem continua, e eu não vou parar de falar 💗'
+  },
+
+  { // Pergunta 5
+    pergunta: 'Qual foi o primeiro filme ou série que assistimos juntos?',
+    opcoes: ['Shrek', 'Deu a Louca na Chapeuzinho', 'Shrek 2', 'Toy Story'],
+    correta: 1, // Deu a Louca na Chapeuzinho
+    acerto: 'Isso! Nosso primeiro filme juntos, e eu nem prestei tanta atenção no filme 😏🎬',
+    erro:   'Foi "Deu a Louca na Chapeuzinho"! Esse filme agora é nosso 🎬'
+  },
+  { // Pergunta 6
+    pergunta: 'Qual parte da minha família você conheceu primeiro?',
+    opcoes: ['Pai', 'Mãe'],
+    correta: 0, // Pai
+    acerto: 'Acertou! Foi o meu pai o primeiro a te conhecer, e ele aprovou 👨‍👧',
+    erro:   'Foi o meu pai! Sem pressão, mas ele foi o primeiro a te conhecer 😄'
+  },
+  { // Pergunta 7
+    pergunta: 'Quanto tempo você demorou para responder minha primeira mensagem?',
+    opcoes: ['2 minutos', '4 minutos', '6 minutos', '10 minutos'],
+    correta: 1, // 4 minutos
+    acerto: 'Exatamente 4 minutos! E foram os 4 minutos mais longos (e mais felizes) da minha vida ⏱️💗',
+    erro:   'Foram 4 minutos! Eu contei cada um deles ⏱️😅'
+  },
+  { // Pergunta 8
+    pergunta: 'Qual foi o mês da primeira vez que você foi na minha casa?',
+    opcoes: ['Julho', 'Agosto', 'Setembro', 'Outubro'],
+    correta: 2, // Setembro
+    acerto: 'Setembro! Foi quando a minha casa ganhou mais graça 🏠💞',
+    erro:   'Foi em Setembro! Desde então a minha casa nunca mais foi a mesma 🏠'
+  },
+  { // Pergunta 9
+    pergunta: 'Qual foi o primeiro shopping que visitamos juntos?',
+    opcoes: ['Shopping Contagem', 'ItaúPower Shopping', 'Big Shopping', 'Só Marcas Outlet'],
+    correta: 0, // Shopping Contagem
+    acerto: 'Shopping Contagem! Nosso primeiro passeio de compras (e de mãos dadas) 🛍️',
+    erro:   'Foi o Shopping Contagem! O primeiro de muitos passeios 🛍️'
+  },
+  { // Pergunta 10
+    pergunta: 'Quantas fotos nossas tínhamos tirado até completar um mês de namoro?',
+    opcoes: ['Cerca de 35', 'Cerca de 60', 'Cerca de 93', 'Cerca de 150'],
+    correta: 2, // Cerca de 93
+    acerto: 'Cerca de 93 fotos em um mês! A gente já nasceu fotogênico 📸💕',
+    erro:   'Foram cerca de 93 fotos em um mês! Eu não resisto a registrar a gente 📸'
+  }
+];
+
+// Mensagens usadas quando a pergunta não tem "acerto" / "erro" próprios (sorteadas)
+const MSG_ACERTO_PADRAO = ['Acertou! Você me conhece mesmo 💖', 'Isso aí, meu amor! 🥰', 'Perfeito! Ponto pra você 💘'];
+const MSG_ERRO_PADRAO   = ['Ops, essa escapou! Mas eu te perdoo 😘', 'Quase! A gente revive isso depois 💞', 'Errou, mas ganhou um beijo de consolação 💋'];
+
+// Mensagens finais conforme a pontuação (de cima para baixo: usa a primeira cujo "min" foi atingido)
+const RESULTADOS = [
+  { min: 10, titulo: 'Nota máxima! Alma gêmea confirmada 💯', texto: 'Você acertou tudo! Ninguém conhece a nossa história como você. Eu te amo demais!' },
+  { min: 8,  titulo: 'Quase perfeito! 🥰',                    texto: 'Você sabe quase tudo sobre a gente. Só faltou um pouquinho pra gabaritar, e eu te amo do mesmo jeito!' },
+  { min: 5,  titulo: 'Mandou bem! 💕',                        texto: 'Mais da metade! Mas acho que precisamos reviver alguns momentos pra reforçar a memória 😉' },
+  { min: 0,  titulo: 'Precisamos conversar... 😂',            texto: 'Hmm, parece que tem muita história pra relembrar! Bora fazer um date e refrescar a memória? Eu te amo mesmo assim 💗' }
+];
+
+/* ==========================================================================
+   ██████  MOTOR DO SITE  ██████  (não precisa mexer daqui pra baixo)
+   ========================================================================== */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Nomes e datas nos textos ---------- */
+function preencherNomes(raiz = document) {
+  $$('[data-nome-dela]', raiz).forEach(e => e.textContent = CONFIG.nomeDela);
+  $$('[data-apelido-dela]', raiz).forEach(e => e.textContent = CONFIG.apelidoDela);
+  $$('[data-seu-nome]', raiz).forEach(e => e.textContent = CONFIG.seuNome);
+  $$('[data-data-aniversario]', raiz).forEach(e => e.textContent = CONFIG.textoDataAniversario);
+}
+
+/* ---------- Foto com espaço reservado quando o arquivo não existe ---------- */
+function criarFoto(src, extra = '', alt = '') {
+  const wrap = el('div', ('foto ' + extra).trim());
+  const img = new Image();
+  img.alt = alt; img.decoding = 'async'; img.loading = 'lazy';
+  img.addEventListener('error', () => { wrap.classList.add('vazio'); img.remove(); });
+  img.src = src;
+  wrap.append(img, el('div', 'foto__ph', `${ic('camera')}<span>Sua foto aqui</span><small>${esc(src)}</small>`));
+  return wrap;
+}
+
+/* ---------- Navegação por abas (usa #hash: o botão "voltar" funciona) ---------- */
+const ABAS = ['inicio', 'historias', 'motivos', 'galeria', 'cartinha', 'quiz', 'aniversario'];
+function irPara(id) {
+  if (!ABAS.includes(id)) id = 'inicio';
+  $$('.painel').forEach(p => p.classList.toggle('ativo', p.id === 'p-' + id));
+  $$('.aba').forEach(a => {
+    const on = a.dataset.aba === id;
+    a.setAttribute('aria-selected', on);
+    a.tabIndex = on ? 0 : -1;
+  });
+  window.scrollTo(0, 0);
+}
+$$('.aba').forEach(a => a.addEventListener('click', () => { location.hash = a.dataset.aba; }));
+$('#abas').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = ABAS.indexOf(location.hash.slice(1) || 'inicio');
+  const novo = ABAS[(i + (e.key === 'ArrowRight' ? 1 : -1) + ABAS.length) % ABAS.length];
+  location.hash = novo;
+  $(`.aba[data-aba="${novo}"]`).focus();
+});
+document.addEventListener('click', e => { const t = e.target.closest('[data-ir]'); if (t) location.hash = t.dataset.ir; });
+window.addEventListener('hashchange', () => irPara(location.hash.slice(1)));
+
+/* ---------- Corações ao fundo ---------- */
+(function () {
+  if (reduzMovimento) return;
+  const box = $('#coracoes');
+  for (let i = 0; i < 14; i++) {
+    const s = el('span', '', ic('heart')), t = 10 + Math.random() * 18;
+    s.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;animation-duration:${16 + Math.random() * 16}s;animation-delay:${-Math.random() * 24}s`;
+    box.append(s);
+  }
+})();
+function chuvaDeCoracoes() {
+  if (reduzMovimento) return;
+  for (let i = 0; i < 36; i++) {
+    const s = el('span', 'confete', ic('heart')), t = 14 + Math.random() * 20, d = 2.6 + Math.random() * 2.4;
+    s.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;animation-duration:${d}s;animation-delay:${Math.random() * .8}s;opacity:${.5 + Math.random() * .5}`;
+    document.body.append(s);
+    setTimeout(() => s.remove(), (d + 1) * 1000);
+  }
+}
+function avisar(msg) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(avisar._t); avisar._t = setTimeout(() => t.hidden = true, 5000);
+}
+
+/* ==========================================================================
+   LIGHTBOX
+   ========================================================================== */
+const lb = { raiz: $('#lb'), media: $('#lbMedia'), leg: $('#lbLegenda'), cont: $('#lbCont'), itens: [], i: 0, foco: null };
+function abrirLightbox(itens, i) {
+  lb.itens = itens; lb.i = i; lb.foco = document.activeElement;
+  lb.raiz.hidden = false; document.body.classList.add('sem-scroll');
+  renderLb(); $('#lbFechar').focus();
+}
+function fecharLightbox() {
+  lb.raiz.hidden = true;
+  document.body.classList.remove('sem-scroll');
+  if (lb.foco && lb.foco.focus) lb.foco.focus();
+}
+function renderLb() {
+  const it = lb.itens[lb.i];
+  const img = new Image(); img.alt = it.legenda || '';
+  img.addEventListener('error', () => {
+    if (lb.itens[lb.i] !== it) return;
+    lb.media.replaceChildren(el('div', 'foto__ph grande', `${ic('camera')}<span>Sua foto aqui</span><small>${esc(it.src)}</small>`));
+  });
+  img.src = it.src;
+  lb.media.replaceChildren(img);
+  lb.leg.textContent = it.legenda || '';
+  lb.cont.textContent = lb.itens.length > 1 ? `${lb.i + 1} / ${lb.itens.length}` : '';
+  $('#lbPrev').hidden = $('#lbNext').hidden = lb.itens.length < 2;
+}
+function navLb(d) { lb.i = (lb.i + d + lb.itens.length) % lb.itens.length; renderLb(); }
+$('#lbFechar').addEventListener('click', fecharLightbox);
+$('#lbPrev').addEventListener('click', () => navLb(-1));
+$('#lbNext').addEventListener('click', () => navLb(1));
+lb.raiz.addEventListener('click', e => { if (e.target === lb.raiz || e.target.classList.contains('lb__fig')) fecharLightbox(); });
+document.addEventListener('keydown', e => {
+  if (lb.raiz.hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); fecharLightbox(); }
+  if (e.key === 'ArrowLeft' && lb.itens.length > 1) navLb(-1);
+  if (e.key === 'ArrowRight' && lb.itens.length > 1) navLb(1);
+});
+let toqueX = null;
+lb.raiz.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { passive: true });
+lb.raiz.addEventListener('touchend', e => {
+  if (toqueX == null || lb.itens.length < 2) return;
+  const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+  if (Math.abs(dx) > 50) navLb(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+/* ==========================================================================
+   2. NOSSAS HISTÓRIAS
+   ========================================================================== */
+function fotoVazia(msg, extra = '', ar = '4/3') {
+  const w = el('div', ('foto vazio ' + extra).trim(), `<div class="foto__ph">${ic('camera')}<span>${esc(msg)}</span></div>`);
+  w.style.setProperty('--ar', ar);
+  return w;
+}
+let histIdx = -1;
+
+(function menuHistorias() {
+  const box = $('#histBotoes');
+  HISTORIAS.forEach((h, n) => {
+    const b = el('button', 'hist-btn'); b.type = 'button';
+    const foto = el('span', 'hist-btn__foto');
+    foto.append(h.capa ? criarFoto(h.capa, '', h.titulo) : fotoVazia('Foto', ''));
+    const txt = el('span', 'hist-btn__txt', `<b>${esc(h.titulo)}</b>` + (h.subtitulo ? `<span>${esc(h.subtitulo)}</span>` : ''));
+    b.append(foto, txt, el('span', 'hist-btn__seta', ic('right')));
+    b.addEventListener('click', () => abrirHistoria(n));
+    box.append(b);
+  });
+})();
+
+function abrirHistoria(n) {
+  histIdx = (n + HISTORIAS.length) % HISTORIAS.length;
+  const h = HISTORIAS[histIdx], box = $('#historia');
+  box.replaceChildren();
+  box.append(el('h3', 'historia__titulo', esc(h.titulo)));
+  const corpo = el('div', 'historia__texto', h.texto.split(/<br\s*\/?>\s*<br\s*\/?>/i).map(t => `<p>${t}</p>`).join(''));
+  const fotos = h.fotos || [];
+  if (fotos.length) {
+    const grade = el('div', 'historia__fotos'), itens = fotos.map(src => ({ src, legenda: h.titulo }));
+    fotos.forEach((src, i) => {
+      const b = el('button', 'foto-btn'); b.type = 'button'; b.setAttribute('aria-label', `Ampliar foto ${i + 1}`);
+      b.append(criarFoto(src, '', h.titulo));
+      b.addEventListener('click', () => abrirLightbox(itens, i));
+      grade.append(b);
+    });
+    if (h.fotosNoInicio) box.append(grade, corpo); else box.append(corpo, grade);
+  } else box.append(corpo);
+  $('#histMenu').hidden = true; $('#histLeitura').hidden = false;
+  $('#histAnt').hidden = $('#histProx').hidden = HISTORIAS.length < 2;
+  window.scrollTo(0, 0);
+}
+function voltarAoMenuHistorias() {
+  $('#histLeitura').hidden = true; $('#histMenu').hidden = false; window.scrollTo(0, 0);
+}
+$('#histVoltar').addEventListener('click', voltarAoMenuHistorias);
+$('#histAnt').addEventListener('click', () => abrirHistoria(histIdx - 1));
+$('#histProx').addEventListener('click', () => abrirHistoria(histIdx + 1));
+
+/* ==========================================================================
+   3. MOTIVOS
+   ========================================================================== */
+const motivosVistos = new Set();
+function atualizarContadorMotivos() {
+  $('#motivosContador').textContent = `Você já descobriu ${motivosVistos.size} de ${MOTIVOS.length} motivos 💗`;
+}
+(function iniciarMotivos() {
+  const grade = $('#motivosGrade');
+  MOTIVOS.forEach((m, i) => {
+    const caixa = el('div', 'motivo');
+    const b = el('button', 'motivo__in'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', `Motivo ${i + 1}. Toque para virar o cartão`);
+    b.innerHTML = `<span class="face frente">${ic('heart')}<small>Motivo ${i + 1}</small><b>${esc(m.titulo)}</b></span>` +
+                  `<span class="face verso">${m.texto}</span>`;
+    b.addEventListener('click', () => {
+      const virado = caixa.classList.toggle('virado');
+      b.setAttribute('aria-pressed', virado);
+      if (virado) { motivosVistos.add(i); atualizarContadorMotivos(); }
+    });
+    caixa.append(b); grade.append(caixa);
+  });
+  atualizarContadorMotivos();
+
+  let ultimo = -1;
+  $('#btnSortear').addEventListener('click', () => {
+    let n; do { n = Math.floor(Math.random() * MOTIVOS.length); } while (MOTIVOS.length > 1 && n === ultimo);
+    ultimo = n;
+    const m = MOTIVOS[n], box = $('#sorteado');
+    box.hidden = false; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+    box.innerHTML = `<small>Motivo ${n + 1}</small><strong>${esc(m.titulo)}</strong><p>${m.texto}</p>`;
+  });
+})();
+
+/* ==========================================================================
+   4. GALERIA
+   ========================================================================== */
+(function iniciarGaleria() {
+  const g = $('#galeria'), proporcoes = ['4/5', '1/1', '3/4', '4/3', '5/6', '1/1'];
+  const itens = GALERIA.map(x => ({ src: x.foto, legenda: x.legenda }));
+  GALERIA.forEach((x, i) => {
+    const b = el('button', 'gitem foto-btn'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar foto ' + (i + 1) + (x.legenda ? ': ' + x.legenda : ''));
+    const f = criarFoto(x.mini || x.foto, '', x.legenda || '');
+    f.style.setProperty('--ar', proporcoes[i % proporcoes.length]);
+    b.append(f);
+    if (x.legenda) b.append(el('span', 'gitem__leg', esc(x.legenda)));
+    b.addEventListener('click', () => abrirLightbox(itens, i));
+    g.append(b);
+  });
+})();
+
+/* ==========================================================================
+   5. CARTAS (envelope que abre)
+   ========================================================================== */
+function ligarEnvelope(env, wrap, fechar) {
+  env.addEventListener('click', () => {
+    env.classList.add('aberto');
+    setTimeout(() => {
+      env.hidden = true; wrap.hidden = false;
+      wrap.classList.remove('entrando'); void wrap.offsetWidth; wrap.classList.add('entrando');
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, reduzMovimento ? 0 : 750);
+  });
+  fechar.addEventListener('click', () => {
+    wrap.hidden = true; env.hidden = false; env.classList.remove('aberto');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+ligarEnvelope($('#cartaEnv'), $('#cartaWrap'), $('#cartaFechar'));
+ligarEnvelope($('#aniEnv'), $('#aniCartaWrap'), $('#aniFechar'));
+
+/* ==========================================================================
+   6. QUIZ
+   ========================================================================== */
+let qi = 0, pontos = 0, respondeu = false;
+const sortear = arr => arr[Math.floor(Math.random() * arr.length)];
+
+function mostrarQuiz(qual) {
+  $('#quizInicio').hidden = qual !== 'inicio';
+  $('#quizJogo').hidden = qual !== 'jogo';
+  $('#quizResultado').hidden = qual !== 'resultado';
+}
+function renderPergunta() {
+  const q = QUIZ[qi]; respondeu = false;
+  $('#quizBarra').style.width = (qi / QUIZ.length * 100) + '%';
+  $('#quizNum').textContent = `Pergunta ${qi + 1} de ${QUIZ.length}`;
+  $('#quizPergunta').textContent = q.pergunta;
+  const box = $('#quizOpcoes'); box.replaceChildren(); box.classList.remove('travado');
+  q.opcoes.forEach((txt, i) => {
+    const b = el('button', 'opcao', `<span class="opcao__letra">${'ABCDEF'[i]}</span><span class="opcao__txt"></span><span class="opcao__ico" aria-hidden="true"></span>`);
+    b.type = 'button'; $('.opcao__txt', b).textContent = txt;
+    b.addEventListener('click', () => responder(i));
+    box.append(b);
+  });
+  $('#quizFeedback').replaceChildren(); $('#quizProxWrap').hidden = true;
+}
+function responder(i) {
+  if (respondeu) return; respondeu = true;
+  const q = QUIZ[qi], certo = i === q.correta;
+  if (certo) pontos++;
+  const box = $('#quizOpcoes'); box.classList.add('travado');
+  $$('.opcao', box).forEach((b, k) => {
+    if (k === q.correta) { b.classList.add('certa'); $('.opcao__ico', b).textContent = '✓'; }
+    else if (k === i)    { b.classList.add('errada'); $('.opcao__ico', b).textContent = '✕'; }
+    else b.classList.add('apagada');
+  });
+  $('#quizProx').textContent = qi === QUIZ.length - 1 ? 'Ver meu resultado' : 'Próxima pergunta';
+  $('#quizProxWrap').hidden = false;
+  $('#quizBarra').style.width = ((qi + 1) / QUIZ.length * 100) + '%';
+}
+function mostrarResultado() {
+  const total = QUIZ.length;
+  $('#resNota').textContent = pontos; $('#resTotal').textContent = total;
+  $('#resCora').innerHTML = Array.from({ length: total }, (_, k) => `<span class="${k < pontos ? 'cheio' : 'vazio'}">♥</span>`).join('');
+  // pontuação convertida para a escala 0–10 para escolher a mensagem
+  const nota10 = Math.round(pontos / total * 10);
+  const r = RESULTADOS.find(x => nota10 >= x.min) || RESULTADOS[RESULTADOS.length - 1];
+  $('#resTitulo').textContent = r.titulo; $('#resTexto').textContent = r.texto;
+  mostrarQuiz('resultado');
+  if (nota10 >= 8) chuvaDeCoracoes();
+}
+$('#quizTotal').textContent = QUIZ.length;
+$('#quizComecar').addEventListener('click', () => { qi = 0; pontos = 0; mostrarQuiz('jogo'); renderPergunta(); });
+$('#quizProx').addEventListener('click', () => { if (qi < QUIZ.length - 1) { qi++; renderPergunta(); } else mostrarResultado(); });
+$('#quizRefazer').addEventListener('click', () => { qi = 0; pontos = 0; mostrarQuiz('jogo'); renderPergunta(); window.scrollTo(0, 0); });
+
+/* ==========================================================================
+   7. CONTADORES + CARTA DE ANIVERSÁRIO (liberação automática)
+   ========================================================================== */
+const agoraCarta = () => CONFIG.dataSimulada ? new Date(CONFIG.dataSimulada) : new Date();
+const pad = n => String(n).padStart(2, '0');
+
+function dataLocal(iso) { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); }
+
+let cartaLiberada = null;
+function aplicarEstadoCarta(liberada, inicial) {
+  cartaLiberada = liberada;
+  $('#aniBloqueada').hidden = liberada;
+  $('#aniLiberada').hidden = !liberada;
+  $('#icAniversario use').setAttribute('href', liberada ? '#i-cake' : '#i-lock');
+  if (liberada) {
+    const tpl = $('#tplCartaAniversario');
+    $('#aniCarta').replaceChildren(tpl.content.cloneNode(true));
+    preencherNomes($('#aniCarta'));
+    if (!inicial) { avisar('💌 Sua carta de aniversário foi liberada!'); chuvaDeCoracoes(); }
+  } else {
+    $('#aniCarta').replaceChildren();
+    $('#aniEnv').hidden = false; $('#aniEnv').classList.remove('aberto'); $('#aniCartaWrap').hidden = true;
+  }
+}
+function atualizarCarta() {
+  const ms = new Date(CONFIG.liberacaoCarta) - agoraCarta();
+  const liberada = ms <= 0;
+  if (liberada !== cartaLiberada) aplicarEstadoCarta(liberada, cartaLiberada === null);
+  if (!liberada) {
+    const s = Math.floor(ms / 1000);
+    $('#cDias').textContent = Math.floor(s / 86400);
+    $('#cHoras').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('#cMin').textContent = pad(Math.floor(s % 3600 / 60));
+    $('#cSeg').textContent = pad(s % 60);
+  }
+}
+function tick() { atualizarCarta(); }
+
+/* ==========================================================================
+   INÍCIO DO SITE
+   ========================================================================== */
+preencherNomes();
+irPara(location.hash.slice(1) || 'inicio');
+tick(); setInterval(tick, 1000);
+
+const capa = $('#capa');
+if (CONFIG.mostrarCapa) {
+  document.body.classList.add('sem-scroll');
+  $('#btnAbrir').addEventListener('click', () => {
+    capa.classList.add('saindo'); document.body.classList.remove('sem-scroll');
+    setTimeout(() => capa.remove(), 1000);
+  });
+} else {
+  capa.remove();
+}
+</script>
+</body>
+</html>
