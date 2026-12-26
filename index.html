@@ -492,13 +492,12 @@ img{max-width:100%;display:block}
 
   <div class="carta" id="cartaWrap" hidden>
     <div class="carta__papel">
-      <p class="saudacao">Meu amor, <span data-apelido-dela>Bibi</span>,</p>
+      <p class="saudacao">Feliz aniversário, meu amor! ❤️</p>
 
       <!-- ▼▼▼ [EDITAR] TEXTO DA CARTA — substitua os parágrafos abaixo ▼▼▼ -->
-      <p>Eu comecei a escrever esta carta várias vezes, e todas terminavam do mesmo jeito: com gratidão por você existir na minha vida.</p>
-      <p>Lá em 20/06/2024 eu mandei uma mensagem sem imaginar que ela mudaria tudo. Você demorou 4 minutinhos para responder, e eu aprendi ali que alguns minutos podem valer uma vida inteira. Desde então, cada conversa, cada foto e cada dia ao seu lado foram me ensinando o que é ser feliz de verdade.</p>
-      <p>No dia 15/07/2024, no nosso primeiro beijo, o mundo ficou em silêncio e eu tive certeza de que queria você por perto. Hoje eu sei: o que sinto por você cresce sempre, e a palavra “amor” já saiu da minha boca tantas vezes que perdi a conta.</p>
-      <p>Obrigado por me escolher, por me cuidar e por ser a minha parte favorita de cada dia. Eu te escolho de volta, todos os dias, sem pensar duas vezes.</p>
+      <p>Preparei esse cantinho com muito carinho, pensando em cada detalhe e em tudo que nós já vivemos juntos. Espero de coração que você goste bastante desse presente, porque cada pedacinho dele foi feito pensando em você e em nós. Quero que, ao navegar por esse site, você consiga reviver um pouquinho da nossa história, lembrar dos nossos momentos, sorrir com as nossas lembranças e perceber o quanto cada detalhe da nossa vida juntos é especial para mim.</p>
+      <p>Você é uma das maiores bênçãos que Deus poderia ter colocado na minha vida, e eu espero poder comemorar muitos e muitos aniversários ao seu lado. Que esse seja apenas mais um de tantos presentes, histórias e sonhos que ainda vamos compartilhar.</p>
+      <p>Eu te amo infinitamente, minha menina! Feliz 17 anos! ❤️</p>
       <!-- ▲▲▲ FIM DO TEXTO DA CARTA ▲▲▲ -->
 
       <p class="assinatura">Com todo o meu amor,<strong data-seu-nome>Mumu</strong></p>
@@ -535,8 +534,6 @@ img{max-width:100%;display:block}
     <div class="card resultado" id="quizResultado" hidden>
       <div class="nota"><span id="resNota">0</span><small>/<span id="resTotal">10</span></small></div>
       <div class="cora-linha" id="resCora" aria-hidden="true"></div>
-      <h3 id="resTitulo"></h3>
-      <p id="resTexto"></p>
       <button class="btn" id="quizRefazer" type="button">Jogar de novo</button>
     </div>
   </div>
@@ -695,8 +692,8 @@ const MOTIVOS = [
   { titulo: 'O seu abraço',         texto: 'Ele resolve tudo. Cansaço, dúvida, saudade... tudo cabe ali.' },
   { titulo: 'Você me inspira',      texto: 'Ao seu lado eu quero ser uma pessoa melhor, todos os dias.' },
   { titulo: 'Os nossos planos',     texto: 'Eu amo imaginar o nosso futuro, e amo mais ainda saber que você está nele.' },
-  { titulo: 'A sua paciência',      texto: 'Você me entende, me espera e me acolhe, mesmo quando eu não facilito.' },
-  { titulo: 'Nossa cumplicidade',   texto: 'Do filme da Chapeuzinho às cerca de 93 fotos no primeiro mês: a gente combina em tudo.' },
+  { titulo: 'Porque acredito no nosso futuro', texto: 'Porque quando penso nos meus próximos anos, nas minhas conquistas e nos meus sonhos, é impossível não imaginar você fazendo parte de tudo isso.' },
+  { titulo: 'Porque você me faz querer ser melhor', texto: 'Porque estar com você me dá vontade de crescer, amadurecer e me tornar uma pessoa cada vez melhor, não só por mim, mas também por nós.' },
   { titulo: 'Você é o meu lar',     texto: 'Eu me sinto em casa quando estou com você, esteja onde estivermos.' },
   { titulo: 'Nossas bobeiras',      texto: 'Os momentos bobos que ninguém entende, só a gente. Esses valem ouro.' },
   { titulo: 'Simplesmente você',    texto: 'Porque não existe um motivo só. Existe você, inteira, do seu jeito.' }
@@ -763,72 +760,72 @@ const GALERIA = [
 const QUIZ = [
   { // Pergunta 1 — conforme enviado
     pergunta: 'Que dia foi que eu mandei a primeira mensagem?',
-    opcoes: ['15/06/2024', '20/06/2024', '25/06/2024', '02/07/2024'],
-    correta: 1, // 20/06/2024
+    opcoes: ['20/06/2024', '23/06/2024', '26/06/2024', '30/06/2024'],
+    correta: 0, // 20/06/2024
     acerto: 'Isso! Dia 20/06/2024 foi onde tudo começou. Uma mensagem que mudou a minha vida 💌',
     erro:   'Ops! Foi em 20/06/2024, a mensagem mais importante que eu já mandei 💌'
   },
   { // Pergunta 2 — conforme enviado
     pergunta: 'Qual foi o dia da nossa primeira foto juntos?',
-    opcoes: ['01/07/2024', '06/07/2024', '10/07/2024', '20/07/2024'],
-    correta: 1, // 06/07/2024
+    opcoes: ['30/06/2024', '02/07/2024', '04/07/2024', '06/07/2024'],
+    correta: 3, // 06/07/2024
     acerto: 'Certinho! 06/07/2024, a primeira de muitas fotos juntos 📸',
     erro:   'Quase! Foi em 06/07/2024, nossa primeira foto juntos 📸'
   },
   { // Pergunta 3 — conforme enviado
     pergunta: 'Que dia foi o nosso primeiro beijo?',
-    opcoes: ['06/07/2024', '12/07/2024', '15/07/2024', '22/07/2024'],
-    correta: 2, // 15/07/2024
+    opcoes: ['11/07/2024', '15/07/2024', '19/07/2024', '23/07/2024'],
+    correta: 1, // 15/07/2024
     acerto: 'Acertou! 15/07/2024, um beijo que eu nunca vou esquecer 💋',
     erro:   'Foi em 15/07/2024... e eu me lembro de cada segundo 💋'
   },
   { // Pergunta 4
     pergunta: 'Quantas vezes APROXIMADAMENTE a gente já falou a palavra amor?',
-    opcoes: ['Cerca de 410 mil', 'Cerca de 442 mil', 'Cerca de 470 mil', 'Cerca de 500 mil'],
-    correta: 1, // Cerca de 442 mil
+    opcoes: ['Cerca de 429 mil', 'Cerca de 436 mil', 'Cerca de 442 mil', 'Cerca de 457 mil'],
+    correta: 2, // Cerca de 442 mil
     acerto: 'Acertou! E mesmo assim é pouco perto de quantas vezes eu ainda quero falar 💗',
     erro:   'Errou, mas tudo bem: a contagem continua, e eu não vou parar de falar 💗'
   },
 
   { // Pergunta 5
     pergunta: 'Qual foi o primeiro filme ou série que assistimos juntos?',
-    opcoes: ['Shrek', 'Deu a Louca na Chapeuzinho', 'Shrek 2', 'Toy Story'],
-    correta: 1, // Deu a Louca na Chapeuzinho
+    opcoes: ['Shrek', 'Shrek 2', 'Toy Story', 'Deu a Louca na Chapeuzinho'],
+    correta: 3, // Deu a Louca na Chapeuzinho
     acerto: 'Isso! Nosso primeiro filme juntos, e eu nem prestei tanta atenção no filme 😏🎬',
     erro:   'Foi "Deu a Louca na Chapeuzinho"! Esse filme agora é nosso 🎬'
   },
   { // Pergunta 6
     pergunta: 'Qual parte da minha família você conheceu primeiro?',
-    opcoes: ['Pai', 'Mãe'],
-    correta: 0, // Pai
+    opcoes: ['Mãe', 'Pai'],
+    correta: 1, // Pai
     acerto: 'Acertou! Foi o meu pai o primeiro a te conhecer, e ele aprovou 👨‍👧',
     erro:   'Foi o meu pai! Sem pressão, mas ele foi o primeiro a te conhecer 😄'
   },
   { // Pergunta 7
     pergunta: 'Quanto tempo você demorou para responder minha primeira mensagem?',
-    opcoes: ['2 minutos', '4 minutos', '6 minutos', '10 minutos'],
-    correta: 1, // 4 minutos
+    opcoes: ['2 minutos', '3 minutos', '4 minutos', '6 minutos'],
+    correta: 2, // 4 minutos
     acerto: 'Exatamente 4 minutos! E foram os 4 minutos mais longos (e mais felizes) da minha vida ⏱️💗',
     erro:   'Foram 4 minutos! Eu contei cada um deles ⏱️😅'
   },
   { // Pergunta 8
     pergunta: 'Qual foi o mês da primeira vez que você foi na minha casa?',
-    opcoes: ['Julho', 'Agosto', 'Setembro', 'Outubro'],
-    correta: 2, // Setembro
+    opcoes: ['Agosto', 'Setembro', 'Outubro', 'Novembro'],
+    correta: 1, // Setembro
     acerto: 'Setembro! Foi quando a minha casa ganhou mais graça 🏠💞',
     erro:   'Foi em Setembro! Desde então a minha casa nunca mais foi a mesma 🏠'
   },
   { // Pergunta 9
     pergunta: 'Qual foi o primeiro shopping que visitamos juntos?',
-    opcoes: ['Shopping Contagem', 'ItaúPower Shopping', 'Big Shopping', 'Só Marcas Outlet'],
-    correta: 0, // Shopping Contagem
+    opcoes: ['ItaúPower Shopping', 'Big Shopping', 'Shopping Contagem', 'Só Marcas Outlet'],
+    correta: 2, // Shopping Contagem
     acerto: 'Shopping Contagem! Nosso primeiro passeio de compras (e de mãos dadas) 🛍️',
     erro:   'Foi o Shopping Contagem! O primeiro de muitos passeios 🛍️'
   },
   { // Pergunta 10
     pergunta: 'Quantas fotos nossas tínhamos tirado até completar um mês de namoro?',
-    opcoes: ['Cerca de 35', 'Cerca de 60', 'Cerca de 93', 'Cerca de 150'],
-    correta: 2, // Cerca de 93
+    opcoes: ['Cerca de 81', 'Cerca de 93', 'Cerca de 107', 'Cerca de 118'],
+    correta: 1, // Cerca de 93
     acerto: 'Cerca de 93 fotos em um mês! A gente já nasceu fotogênico 📸💕',
     erro:   'Foram cerca de 93 fotos em um mês! Eu não resisto a registrar a gente 📸'
   }
@@ -1135,8 +1132,6 @@ function mostrarResultado() {
   $('#resCora').innerHTML = Array.from({ length: total }, (_, k) => `<span class="${k < pontos ? 'cheio' : 'vazio'}">♥</span>`).join('');
   // pontuação convertida para a escala 0–10 para escolher a mensagem
   const nota10 = Math.round(pontos / total * 10);
-  const r = RESULTADOS.find(x => nota10 >= x.min) || RESULTADOS[RESULTADOS.length - 1];
-  $('#resTitulo').textContent = r.titulo; $('#resTexto').textContent = r.texto;
   mostrarQuiz('resultado');
   if (nota10 >= 8) chuvaDeCoracoes();
 }
